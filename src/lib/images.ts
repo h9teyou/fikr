@@ -12,6 +12,9 @@ export function getLoadedImage(src: string): HTMLImageElement | null {
   if (image?.complete && image.naturalWidth > 0) return image
   if (!image && !failed.has(src)) {
     const next = new Image()
+    // Load sidecar images in CORS mode so drawing them does not taint the
+    // canvas used for thumbnails and PNG export.
+    next.crossOrigin = 'anonymous'
     next.decoding = 'async'
     next.onload = () => {
       cache.set(src, next)
@@ -31,7 +34,9 @@ export function ensureImage(src: string): Promise<HTMLImageElement> {
   const existing = getLoadedImage(src)
   if (existing) return Promise.resolve(existing)
   return new Promise((resolve, reject) => {
-    const image = cache.get(src) ?? new Image()
+    const existing = cache.get(src)
+    const image = existing ?? new Image()
+    if (!existing) image.crossOrigin = 'anonymous'
     image.onload = () => {
       cache.set(src, image)
       listeners.forEach((listener) => listener())

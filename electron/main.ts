@@ -222,7 +222,13 @@ async function imageProtocol(file: string): Promise<Response> {
   try {
     const data = await fs.readFile(imagePath)
     return new Response(data, {
-      headers: { 'content-type': mimeFor(path.extname(imagePath)), 'cache-control': 'max-age=31536000' },
+      headers: {
+        'content-type': mimeFor(path.extname(imagePath)),
+        'cache-control': 'max-age=31536000',
+        // Boards are drawn onto a canvas, so images must load in CORS mode or
+        // the canvas becomes tainted and thumbnails/PNG export start to fail.
+        'access-control-allow-origin': '*',
+      },
     })
   } catch {
     return new Response('Not found', { status: 404 })
