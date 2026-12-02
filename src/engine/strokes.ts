@@ -1,7 +1,17 @@
 import { getStroke } from 'perfect-freehand'
 import type { Point, StrokeElement } from './types'
 
-const cache = new WeakMap<StrokeElement, number[][]>()
+interface CachedOutline {
+  outline: number[][]
+  count: number
+  lastX: number
+  lastY: number
+}
+
+// Draft strokes grow in place while the pointer moves, so the cache key must
+// include the point count and the last point. A plain WeakMap lookup would
+// keep returning the one-point outline computed on pointerdown.
+const cache = new WeakMap<StrokeElement, CachedOutline>()
 
 function simplify(points: Point[]): Point[] {
   if (points.length < 3) return points
@@ -18,8 +28,17 @@ function simplify(points: Point[]): Point[] {
 }
 
 export function getStrokeOutline(element: StrokeElement): number[][] {
+  const last = element.points[element.points.length - 1]
+  if (!last) return []
   const cached = cache.get(element)
-  if (cached) return cached
+  if (
+    cached &&
+    cached.count === element.points.length &&
+    cached.lastX === last.x &&
+    cached.lastY === last.y
+  ) {
+    return cached.outline
+  }
   const points = simplify(element.points)
   const isHighlighter = element.tool === 'highlighter'
   const outline = getStroke(
@@ -36,7 +55,12 @@ export function getStrokeOutline(element: StrokeElement): number[][] {
       end: { taper: isHighlighter ? 0 : element.width * 1.4, cap: true },
     },
   )
-  cache.set(element, outline)
+  cache.set(element, {
+    outline,
+    count: element.points.length,
+    lastX: last.x,
+    lastY: last.y,
+  })
   return outline
 }
 
