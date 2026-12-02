@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-electron/
+release/
+coverage/
+
+# generated assets (recreated by `npm install` / `npm run icon`)
+public/mediapipe/
+public/models/
+
+# editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo

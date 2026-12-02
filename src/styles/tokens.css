@@ -1,0 +1,95 @@
+:root {
+  --font-sans: 'Inter Variable', Inter, 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system,
+    sans-serif;
+  --font-mono: 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --dur-fast: 110ms;
+  --dur-base: 170ms;
+  --dur-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-app: #f5f4ef;
+  --bg-canvas: #fcfbf7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-muted: #f0eee7;
+  --surface-sunken: #ebe8df;
+  --ink: #1d222b;
+  --text-primary: #1d222b;
+  --text-secondary: #596170;
+  --text-tertiary: #6b7484;
+  --border: #e4e1d8;
+  --border-strong: #d2cec2;
+  --border-control: #8e8a80;
+  --grid-minor: #c9daf0;
+  --grid-major: #afc6e4;
+  --accent: #2458d8;
+  --accent-hover: #1d49ba;
+  --accent-solid: #2458d8;
+  --accent-soft: #e8eefc;
+  --on-accent: #ffffff;
+  --focus: #1d49ba;
+  --danger: #b93a36;
+  --danger-solid: #b93a36;
+  --danger-soft: #fbeae8;
+  --on-danger: #ffffff;
+  --success: #2f6b45;
+  --warning: #a55a12;
+  --shadow-1: 0 1px 2px rgba(29, 34, 43, 0.06);
+  --shadow-2: 0 8px 24px rgba(29, 34, 43, 0.1);
+  --shadow-3: 0 24px 64px rgba(29, 34, 43, 0.2);
+  --scrim: rgba(24, 28, 36, 0.36);
+  --tooltip-bg: #1d222b;
+  --tooltip-ink: #f7f8fa;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-app: #0d1016;
+  --bg-canvas: #11151c;
+  --surface: #171c24;
+  --surface-raised: #222a36;
+  --surface-muted: #1c222c;
+  --surface-sunken: #0f131a;
+  --ink: #e8ecf3;
+  --text-primary: #e8ecf3;
+  --text-secondary: #a6afbe;
+  --text-tertiary: #8b96a8;
+  --border: #262d38;
+  --border-strong: #36404e;
+  --border-control: #5a6a80;
+  --grid-minor: #2e3b4f;
+  --grid-major: #3b4c63;
+  --accent: #7da2ff;
+  --accent-hover: #9bb8ff;
+  --accent-solid: #3563dc;
+  --accent-soft: #1c2a48;
+  --on-accent: #ffffff;
+  --focus: #9bb8ff;
+  --danger: #ff8580;
+  --danger-solid: #c94a45;
+  --danger-soft: #3a1e1e;
+  --on-danger: #ffffff;
+  --success: #6fd39a;
+  --warning: #f2a65a;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 26px 70px rgba(0, 0, 0, 0.6);
+  --scrim: rgba(4, 6, 10, 0.62);
+  --tooltip-bg: #e8ecf3;
+  --tooltip-ink: #11151c;
+}
