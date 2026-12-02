@@ -356,6 +356,7 @@ function AppInner() {
             key={screen.board.id}
             board={screen.board}
             theme={settings.theme}
+            cursor={settings.cursor}
             onBack={goHome}
             onNew={() => void createBoard()}
             onDuplicate={(board) => void duplicateBoard(board, true)}

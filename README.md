@@ -18,7 +18,8 @@ language on first launch.
 - **Infinite notebook canvas** with squares, dots or plain paper, Ctrl+wheel
   zoom and Space+drag panning.
 - **Pen and highlighter** with pressure-sensitive, smoothed ink that stays
-  readable when the theme changes.
+  readable when the theme changes. The drawing cursor can be the Windows arrow,
+  a crosshair or a mini brush.
 - **Shapes and diagrams**: line, arrow, rectangle and ellipse. Hold Shift to
   constrain, Alt to draw from the centre.
 - **Text** directly on the board, with a size control in the style bar.
@@ -26,7 +27,8 @@ language on first launch.
 - **Graph cards** with a Desmos-like expression list: implicit multiplication,
   `π`, parameters `a`–`z` as sliders, dashed/dotted curves, local pan and zoom.
 - **Webcam hand control**: point to draw, pinch to pause, hold a fist to erase.
-  Frames are processed on-device by MediaPipe.
+  Frames are processed on-device by MediaPipe. An Android or iPhone camera can
+  stand in for a missing webcam.
 - **Boards screen** with thumbnails, search, rename, duplicate, PNG export, and
   delete with an undo toast.
 - **Autosave** with a save-status indicator, close-flush, and offline-first
@@ -46,6 +48,20 @@ npm run dev
 `npm install` copies the MediaPipe WASM runtime and downloads the 7.5 MB hand
 landmark model once into `public/`. The app still works without the model; the
 hand panel explains that it is unavailable.
+
+### Using a phone as a camera
+
+Open **Hand control** and choose a camera source:
+
+- **Android** — install IP Webcam, start the server, then enter
+  `http://<phone-ip>:8080/video`. A bare `192.168.0.15:8080` address is expanded
+  to the same stream. The `camera.source` value from CompAir's `config.json`
+  can be pasted as-is.
+- **iPhone / iPad** — install SimpleIPCamera, tap *Start Server* and paste the
+  address shown by the app.
+
+The phone and the PC must be on the same Wi-Fi network. The eye button hides
+the preview while hand tracking keeps running.
 
 To work on the UI without Electron:
 

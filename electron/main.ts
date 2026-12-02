@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, shell } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Menu, net, protocol, session, shell } from 'electron'
 import { createHash } from 'node:crypto'
 import { promises as fs, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -10,7 +10,13 @@ import type {
   Theme,
 } from '../src/engine/types'
 
-const DEFAULT_SETTINGS: Settings = { theme: 'light', locale: 'en', grid: 'grid', seeded: false }
+const DEFAULT_SETTINGS: Settings = {
+  theme: 'light',
+  locale: 'en',
+  grid: 'grid',
+  cursor: 'crosshair',
+  seeded: false,
+}
 const DEV_URL = process.env.VITE_DEV_SERVER_URL
 const DIST = path.join(__dirname, '..', 'dist')
 const PRELOAD = path.join(__dirname, 'preload.cjs')
@@ -82,6 +88,7 @@ function readSettingsSync(): Settings {
       theme: raw.theme === 'dark' ? 'dark' : 'light',
       locale: raw.locale === 'ru' ? 'ru' : 'en',
       grid: raw.grid === 'dots' || raw.grid === 'plain' ? raw.grid : 'grid',
+      cursor: raw.cursor === 'system' || raw.cursor === 'brush' ? raw.cursor : 'crosshair',
       seeded: Boolean(raw.seeded),
     }
   } catch {
@@ -235,6 +242,39 @@ async function imageProtocol(file: string): Promise<Response> {
   }
 }
 
+async function cameraProxy(request: Request): Promise<Response> {
+  const target = new URL(request.url).searchParams.get('u')
+  if (!target) return new Response('Bad request', { status: 400 })
+  let url: URL
+  try {
+    url = new URL(target)
+  } catch {
+    return new Response('Bad request', { status: 400 })
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    return new Response('Unsupported protocol', { status: 400 })
+  }
+  try {
+    const upstream = await net.fetch(url.href, { signal: request.signal, redirect: 'follow' })
+    const type = upstream.headers.get('content-type') ?? 'image/jpeg'
+    if (!type.startsWith('image/') && !type.startsWith('multipart/x-mixed-replace')) {
+      return new Response('Unsupported stream', { status: 415 })
+    }
+    // IP cameras usually do not send CORS headers. MediaPipe draws each frame
+    // into a canvas, so the response has to stay readable from the renderer.
+    return new Response(upstream.body, {
+      status: upstream.status,
+      headers: {
+        'content-type': type,
+        'cache-control': 'no-store',
+        'access-control-allow-origin': '*',
+      },
+    })
+  } catch {
+    return new Response('Camera unavailable', { status: 502 })
+  }
+}
+
 function mimeFor(extension: string): string {
   switch (extension.toLowerCase()) {
     case '.html':
@@ -282,6 +322,7 @@ function registerAssetsProtocol(): void {
         }
         return imageProtocol(file)
       }
+      if (url.hostname === 'camera') return cameraProxy(request)
       if (url.hostname !== 'bundle') return new Response('Not found', { status: 404 })
       let pathname = decodeURIComponent(url.pathname)
       if (pathname === '/' || pathname === '') pathname = '/index.html'
@@ -541,6 +582,8 @@ function registerIpc(): void {
       theme: input.theme === 'dark' ? 'dark' : 'light',
       locale: input.locale === 'ru' ? 'ru' : 'en',
       grid: input.grid === 'dots' || input.grid === 'plain' ? input.grid : 'grid',
+      cursor:
+        input.cursor === 'system' || input.cursor === 'brush' ? input.cursor : 'crosshair',
       seeded: Boolean(input.seeded),
     }
     await writeAtomic(settingsPath(), JSON.stringify(settings))

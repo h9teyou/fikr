@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Grid2x2, Languages, Moon, Sun } from 'lucide-react'
-import type { GridStyle, Locale, Settings, Theme } from '../engine/types'
+import { Brush, Crosshair, Grid2x2, Languages, Moon, MousePointer2, Sun } from 'lucide-react'
+import type { CursorStyle, GridStyle, Locale, Settings, Theme } from '../engine/types'
 import { useI18n } from '../lib/i18n'
 import { Dialog } from './Dialog'
 
@@ -84,6 +84,34 @@ export function SettingsDialog({ open, settings, onClose, onChange, onShortcuts 
             onChange={(grid) => onChange({ grid })}
           />
         </div>
+        <div className="settings-row">
+          <div className="settings-label">
+            <Brush size={17} aria-hidden="true" />
+            <span>{t('settings.cursor')}</span>
+          </div>
+          <Segmented<CursorStyle>
+            label={t('settings.cursor')}
+            value={settings.cursor}
+            options={[
+              {
+                value: 'system',
+                label: t('settings.cursorSystem'),
+                icon: <MousePointer2 size={15} aria-hidden="true" />,
+              },
+              {
+                value: 'crosshair',
+                label: t('settings.cursorCrosshair'),
+                icon: <Crosshair size={15} aria-hidden="true" />,
+              },
+              {
+                value: 'brush',
+                label: t('settings.cursorBrush'),
+                icon: <Brush size={15} aria-hidden="true" />,
+              },
+            ]}
+            onChange={(cursor) => onChange({ cursor })}
+          />
+        </div>
       </section>
 
       <section className="settings-section">
@@ -97,7 +125,7 @@ export function SettingsDialog({ open, settings, onClose, onChange, onShortcuts 
       <section className="settings-section">
         <h3 className="settings-heading">{t('settings.about')}</h3>
         <p className="settings-about">{t('settings.aboutBody')}</p>
-        <p className="settings-version">{t('settings.version', { version: '1.0.0' })}</p>
+        <p className="settings-version">{t('settings.version', { version: '1.1.0' })}</p>
       </section>
 
       <section className="settings-section">

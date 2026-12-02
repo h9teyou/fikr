@@ -65,10 +65,11 @@ function readSettings(): Settings {
       theme: raw.theme === 'dark' ? 'dark' : 'light',
       locale: raw.locale === 'ru' ? 'ru' : 'en',
       grid: raw.grid === 'dots' || raw.grid === 'plain' ? raw.grid : 'grid',
+      cursor: raw.cursor === 'system' || raw.cursor === 'brush' ? raw.cursor : 'crosshair',
       seeded: Boolean(raw.seeded),
     }
   } catch {
-    return { theme: 'light', locale: 'en', grid: 'grid', seeded: false }
+    return { theme: 'light', locale: 'en', grid: 'grid', cursor: 'crosshair', seeded: false }
   }
 }
 

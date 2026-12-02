@@ -1,6 +1,8 @@
 export type Theme = 'light' | 'dark'
 export type Locale = 'en' | 'ru'
 export type GridStyle = 'grid' | 'dots' | 'plain'
+export type CursorStyle = 'system' | 'crosshair' | 'brush'
+export type CameraSource = 'webcam' | 'android' | 'ios'
 
 export type Ink =
   | 'ink'
@@ -157,7 +159,22 @@ export interface Settings {
   theme: Theme
   locale: Locale
   grid: GridStyle
+  cursor: CursorStyle
   seeded: boolean
+}
+
+export interface CameraPrefs {
+  source: CameraSource
+  androidUrl: string
+  iosUrl: string
+  previewVisible: boolean
+}
+
+export const DEFAULT_CAMERA: CameraPrefs = {
+  source: 'webcam',
+  androidUrl: '',
+  iosUrl: '',
+  previewVisible: true,
 }
 
 export interface StyleState {
@@ -199,6 +216,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'light',
   locale: 'en',
   grid: 'grid',
+  cursor: 'crosshair',
   seeded: false,
 }
 

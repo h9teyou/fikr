@@ -9,6 +9,7 @@ import {
 import type {
   Board,
   BoardMeta,
+  CursorStyle,
   Element,
   FikrBridge,
   GraphElement,
@@ -190,6 +191,7 @@ function validView(view: Viewport | undefined): Viewport {
 interface EditorProps {
   board: Board
   theme: Theme
+  cursor: CursorStyle
   onBack: () => void
   onNew: () => void
   onDuplicate: (board: Board) => void
@@ -229,6 +231,7 @@ interface EditorActions {
 export function Editor({
   board,
   theme,
+  cursor,
   onBack,
   onNew,
   onDuplicate,
@@ -829,6 +832,7 @@ export function Editor({
             view={view}
             grid={grid}
             theme={theme}
+            cursor={cursor}
             tool={tool}
             style={style}
             selectedIds={selectedIds}

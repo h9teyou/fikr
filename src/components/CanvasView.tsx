@@ -6,6 +6,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import type {
+  CursorStyle,
   Element,
   GraphElement,
   GraphView,
@@ -42,6 +43,7 @@ import {
 import { defaultGraphView, effectiveGraphView, graphPlotRect } from '../engine/graph/plot'
 import { createId } from '../lib/ids'
 import { subscribeGesture } from '../lib/gestureBus'
+import { brushCursor } from '../lib/cursors'
 import { useI18n } from '../lib/i18n'
 
 export interface CommitOptions {
@@ -54,6 +56,7 @@ interface CanvasViewProps {
   view: Viewport
   grid: GridStyle
   theme: Theme
+  cursor: CursorStyle
   tool: Tool
   style: StyleState
   selectedIds: string[]
@@ -101,8 +104,6 @@ type Interaction =
 const CURSOR_FOR_TOOL: Partial<Record<Tool, string>> = {
   select: 'default',
   hand: 'grab',
-  pen: 'crosshair',
-  highlighter: 'crosshair',
   eraser: 'none',
   text: 'text',
   line: 'crosshair',
@@ -111,6 +112,15 @@ const CURSOR_FOR_TOOL: Partial<Record<Tool, string>> = {
   ellipse: 'crosshair',
   graph: 'crosshair',
   image: 'crosshair',
+}
+
+function cursorFor(tool: Tool, cursor: CursorStyle): string {
+  if (tool === 'pen' || tool === 'highlighter') {
+    if (cursor === 'system') return 'default'
+    if (cursor === 'brush') return brushCursor()
+    return 'crosshair'
+  }
+  return CURSOR_FOR_TOOL[tool] ?? 'default'
 }
 
 export function CanvasView(props: CanvasViewProps) {
@@ -292,11 +302,11 @@ export function CanvasView(props: CanvasViewProps) {
     const canvas = canvasRef.current
     if (!canvas) return
     if (spaceRef.current) canvas.style.cursor = 'grab'
-    else canvas.style.cursor = CURSOR_FOR_TOOL[props.tool] ?? 'default'
+    else canvas.style.cursor = cursorFor(props.tool, props.cursor)
     if (props.tool !== 'eraser') {
       if (eraserRef.current) eraserRef.current.style.display = 'none'
     }
-  }, [props.tool])
+  }, [props.tool, props.cursor])
 
   // Space to pan
   useEffect(() => {
@@ -313,7 +323,7 @@ export function CanvasView(props: CanvasViewProps) {
       if (event.code !== 'Space') return
       spaceRef.current = false
       const target = canvasRef.current
-      if (target) target.style.cursor = CURSOR_FOR_TOOL[propsRef.current.tool] ?? 'default'
+      if (target) target.style.cursor = cursorFor(propsRef.current.tool, propsRef.current.cursor)
     }
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('keyup', onKeyUp)
@@ -992,7 +1002,7 @@ export function CanvasView(props: CanvasViewProps) {
       return
     }
     if (base.tool !== 'select') {
-      canvas.style.cursor = CURSOR_FOR_TOOL[base.tool] ?? 'default'
+      canvas.style.cursor = cursorFor(base.tool, base.cursor)
       return
     }
     const handle = handleAt(sx, sy)
