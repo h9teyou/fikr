@@ -23,6 +23,7 @@ import type {
   Viewport,
 } from '../engine/types'
 import {
+  applyElementPreview,
   elementBounds,
   hitTestElement,
   normalizeRect,
@@ -199,11 +200,7 @@ export function CanvasView(props: CanvasViewProps) {
     let elements = base.elements
     const preview = previewElsRef.current
     if (preview) {
-      const map = new Map(preview.map((element) => [element.id, element]))
-      elements = elements.map((element) => map.get(element.id) ?? element)
-      for (const element of preview) {
-        if (!elements.some((item) => item.id === element.id)) elements.push(element)
-      }
+      elements = applyElementPreview(elements, preview)
     }
     if (draftStrokeRef.current) elements = [...elements, draftStrokeRef.current]
     if (draftShapeRef.current) elements = [...elements, draftShapeRef.current]
@@ -576,20 +573,26 @@ export function CanvasView(props: CanvasViewProps) {
         }
         case 'move': {
           const preview = previewElsRef.current
-          if (commit && preview && interaction.moved) base.onCommit(preview)
+          if (commit && preview && interaction.moved) {
+            base.onCommit(applyElementPreview(base.elements, preview))
+          }
           previewElsRef.current = null
           break
         }
         case 'resize': {
           const preview = previewElsRef.current
-          if (commit && preview && interaction.moved) base.onCommit(preview)
+          if (commit && preview && interaction.moved) {
+            base.onCommit(applyElementPreview(base.elements, preview))
+          }
           previewElsRef.current = null
           break
         }
         case 'graph-pan': {
           const preview = previewElsRef.current
           if (commit && preview && interaction.moved) {
-            base.onCommit(preview, { coalesce: `graph:${interaction.graph.id}` })
+            base.onCommit(applyElementPreview(base.elements, preview), {
+              coalesce: `graph:${interaction.graph.id}`,
+            })
           }
           previewElsRef.current = null
           break

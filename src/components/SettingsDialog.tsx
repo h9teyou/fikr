@@ -125,7 +125,7 @@ export function SettingsDialog({ open, settings, onClose, onChange, onShortcuts 
       <section className="settings-section">
         <h3 className="settings-heading">{t('settings.about')}</h3>
         <p className="settings-about">{t('settings.aboutBody')}</p>
-        <p className="settings-version">{t('settings.version', { version: '1.1.0' })}</p>
+        <p className="settings-version">{t('settings.version', { version: '1.1.1' })}</p>
       </section>
 
       <section className="settings-section">

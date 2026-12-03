@@ -30,6 +30,21 @@ export function rectsIntersect(a: Rect, b: Rect): boolean {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
 }
 
+/**
+ * A live drag preview only contains the elements that are actually moving.
+ * Merge it into the full document by id so a moved image or graph does not
+ * replace every other stroke, shape and text element on commit.
+ */
+export function applyElementPreview(base: Element[], preview: Element[]): Element[] {
+  const byId = new Map(preview.map((element) => [element.id, element]))
+  const merged = base.map((element) => byId.get(element.id) ?? element)
+  const known = new Set(base.map((element) => element.id))
+  for (const element of preview) {
+    if (!known.has(element.id)) merged.push(element)
+  }
+  return merged
+}
+
 export function pointInRect(point: { x: number; y: number }, rect: Rect, tolerance = 0): boolean {
   return (
     point.x >= rect.x - tolerance &&

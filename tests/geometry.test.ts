@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Element } from '../src/engine/types'
 import {
+  applyElementPreview,
   boundsOfElements,
   distanceToSegment,
   elementBounds,
@@ -149,3 +150,54 @@ describe('element transforms', () => {
     expect(rectFromPoints([])).toEqual({ x: 0, y: 0, w: 0, h: 0 })
   })
 })
+
+describe('applyElementPreview', () => {
+  const image: Element = {
+    id: 'image-1',
+    type: 'image',
+    x: 200,
+    y: 200,
+    w: 160,
+    h: 120,
+    src: 'app://images/example.webp',
+  }
+
+  it('keeps untouched elements when only the moved image is previewed', () => {
+    const moved = translateElement(image, 40, 25)
+    const merged = applyElementPreview([stroke, image, text], [moved])
+    expect(merged).toHaveLength(3)
+    expect(merged[0]).toBe(stroke)
+    expect(merged[2]).toBe(text)
+    expect(merged[1]).toEqual({ ...image, x: 240, y: 225 })
+  })
+
+  it('preserves the graph pan preview without dropping strokes', () => {
+    const graph: Element = {
+      id: 'graph-1',
+      type: 'graph',
+      x: 300,
+      y: 120,
+      w: 360,
+      h: 260,
+      expressions: [],
+      view: { xMin: -5, xMax: 5, yMin: -3, yMax: 3 },
+      params: {},
+    }
+    const shifted = snapshotGraphView(graph, { xMin: -4, xMax: 6, yMin: -3, yMax: 3 })
+    const merged = applyElementPreview([stroke, text, graph], [shifted])
+    expect(merged).toHaveLength(3)
+    expect(merged[0]).toBe(stroke)
+    expect(merged[1]).toBe(text)
+    expect(merged[2]).toEqual(shifted)
+  })
+
+  it('appends preview elements that are not in the document yet', () => {
+    const merged = applyElementPreview([stroke], [text])
+    expect(merged).toEqual([stroke, text])
+  })
+})
+
+function snapshotGraphView(graph: Element, view: { xMin: number; xMax: number; yMin: number; yMax: number }): Element {
+  if (graph.type !== 'graph') return graph
+  return { ...graph, view }
+}
