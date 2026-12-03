@@ -6,6 +6,7 @@ dist/
 dist-electron/
 release/
 coverage/
+site/app/
 
 # generated assets (recreated by `npm install` / `npm run icon`)
 public/mediapipe/

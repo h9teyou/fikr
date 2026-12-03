@@ -13,6 +13,24 @@ language on first launch.
 > Status: v1, Windows 10/11. The browser build is used for development and a
 > public demo; macOS packaging is configured but not yet signed.
 
+![Fikr: a graph and a handwritten note on the canvas](site/assets/app-light.png)
+
+**Website:** <https://h9teyou.github.io/fikr/> ·
+**Download:** [Windows installer and portable build](https://github.com/h9teyou/fikr/releases/latest) ·
+**Web demo:** <https://h9teyou.github.io/fikr/app/>
+
+## Download for Windows
+
+Fikr 1.1.1 runs on Windows 10 and 11 (x64). The build is unsigned, so
+SmartScreen may ask for confirmation.
+
+- [Fikr-Setup-1.1.1-x64.exe](https://github.com/h9teyou/fikr/releases/latest/download/Fikr-Setup-1.1.1-x64.exe)
+  — installer with Start menu and desktop shortcuts.
+- [Fikr-Portable-1.1.1-x64.exe](https://github.com/h9teyou/fikr/releases/latest/download/Fikr-Portable-1.1.1-x64.exe)
+  — one file, no installation.
+
+Every board stays on your machine. See [Where your work lives](#where-your-work-lives).
+
 ## What it does
 
 - **Infinite notebook canvas** with squares, dots or plain paper, Ctrl+wheel
@@ -139,6 +157,7 @@ electron/
   preload.ts       typed window.fikr bridge
 tests/             Vitest coverage for parser, gestures, geometry, viewport, plot
 scripts/           asset preparation, Electron bundling, icon generation
+site/              static landing page, screenshots and SEO files for GitHub Pages
 ```
 
 The canvas is a custom Canvas 2D engine. `perfect-freehand` supplies the ink
@@ -167,7 +186,7 @@ interaction reachable by keyboard.
 - [MediaPipe](https://developers.google.com/mediapipe) for hand landmarks
 - [Lucide](https://lucide.dev) for icons
 - [Inter](https://rsms.me/inter/) for type
-- [CompAir](https://github.com/) for the webcam hand-drawing idea
+- [CompAir](https://github.com/h9teyou/CompAir) for the webcam hand-drawing idea
 
 ## License
 

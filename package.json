@@ -5,6 +5,26 @@
   "description": "A quiet canvas for mathematics.",
   "license": "MIT",
   "author": "Fikr contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/h9teyou/fikr.git"
+  },
+  "homepage": "https://h9teyou.github.io/fikr/",
+  "bugs": {
+    "url": "https://github.com/h9teyou/fikr/issues"
+  },
+  "keywords": [
+    "fikr",
+    "whiteboard",
+    "math",
+    "canvas",
+    "handwriting",
+    "graphing-calculator",
+    "electron",
+    "windows",
+    "education",
+    "offline"
+  ],
   "type": "module",
   "main": "dist-electron/main.cjs",
   "scripts": {
